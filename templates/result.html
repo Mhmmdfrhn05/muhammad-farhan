@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block c %}
+{% set nm = {} %}{% for d in (kb.symptoms, kb.facts) %}{% for k, v in d.items() %}{% if nm.update({k: v}) %}{% endif %}{% endfor %}{% endfor %}
+{% for k, v in kb.damages.items() %}{% if nm.update({k: v.nama}) %}{% endif %}{% endfor %}
+<div class="card"><h2>Gejala yang Dipilih</h2><ul>{% for g in chosen %}<li><b>{{ g }}</b> – {{ kb.symptoms[g] }}</li>{% endfor %}</ul></div>
+<div class="card"><h2>Hasil Diagnosis</h2>
+{% if not ranking %}<p>Sistem belum dapat menentukan diagnosis dari kombinasi gejala ini. Coba tambahkan gejala lain atau konsultasikan ke teknisi.</p>
+{% else %}{% for p, cf in ranking %}{% set d = kb.damages[p] %}
+<div style="margin-bottom:18px"><h3>{{ p }} – {{ d.nama }} <span class="tag">{{ (cf*100)|round(1) }}%</span></h3>
+<div class="bar"><i style="width:{{ cf*100 }}%"></i></div>
+<p>{{ d.deskripsi }}</p>
+<b>Kemungkinan penyebab:</b><ul>{% for x in d.penyebab %}<li>{{ x }}</li>{% endfor %}</ul>
+<b>Rekomendasi:</b><ul>{% for x in d.solusi %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endfor %}{% endif %}</div>
+<div class="card" id="penalaran"><h2>Penjelasan Penalaran</h2>
+<p><b>Fakta awal:</b> {{ chosen|join(', ') }}</p>
+{% for t in trace %}{% set r = t.rule %}<div style="border-left:3px solid var(--c);padding-left:12px;margin-bottom:12px">
+<b>{{ loop.index }}. {{ r.id }}:</b> IF {{ r['if']|join(' AND ') }} THEN {{ r.then }}<br>
+Semua kondisi terpenuhi ✔ → {{ r.then }} ({{ nm[r.then] }}) {{ 'ditambahkan ke memori kerja' if t.baru else 'digabung dengan CF sebelumnya' }}.<br>
+CF aturan: {{ t.cf_rule }} → CF {{ r.then }} sekarang: {{ t.cf_total }}<br>
+<small>Dasar: {{ r.dasar }} <span class="tag">{{ r.status }}</span></small></div>
+{% else %}<p>Tidak ada aturan yang terpenuhi.</p>{% endfor %}
+<details><summary>Aturan yang tidak terpenuhi ({{ pending|length }})</summary>
+{% for p in pending %}<div><b>{{ p.rule.id }}</b>: kurang {{ p.kurang|join(', ') }}</div>{% endfor %}</details></div>
+<a class="btn" href="/diagnosis">Diagnosis Ulang</a>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block c %}
+<div class="card"><h1>Sistem Pakar Diagnosis Kerusakan Komputer</h1>
+<p>Pilih gejala yang dialami komputer Anda, lalu sistem menalar kemungkinan kerusakan memakai <b>Forward Chaining</b> dan <b>Certainty Factor</b>.</p>
+<p>Hasil hanyalah diagnosis awal dan bukan pengganti teknisi profesional.</p>
+<a class="btn" href="/diagnosis">Mulai Diagnosis</a></div>
+<div class="card"><b>Forward Chaining singkat:</b> sistem mulai dari fakta (gejala), mencocokkan aturan IF-THEN, menambahkan kesimpulan baru ke memori kerja, dan mengulang sampai tidak ada aturan lagi yang bisa dijalankan.</div>
+{% endblock %}

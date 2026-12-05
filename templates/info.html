@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block c %}
+<div class="card"><h2>Informasi</h2>
+<p><b>Sistem pakar</b> adalah program yang meniru cara pakar menalar memakai pengetahuan terstruktur.</p>
+<p><b>Knowledge Base</b> (knowledge.json): daftar gejala, fakta antara, kerusakan, dan aturan.</p>
+<p><b>Rule Base</b>: aturan IF-THEN beserta bobot CF dan dasar teknisnya.</p>
+<p><b>Inference Engine</b> (inference_engine.py): Forward Chaining, yaitu mencocokkan aturan dengan Working Memory dan mengulang sampai tidak ada fakta baru.</p>
+<p><b>Certainty Factor</b>: CF aturan × CF terkecil kondisi. Jika dua aturan menghasilkan kesimpulan sama: CF = CF1 + CF2 × (1 − CF1).</p>
+<p><i>Bobot CF adalah asumsi awal prototipe dan belum divalidasi teknisi.</i></p></div>{% endblock %}

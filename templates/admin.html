@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block c %}
+<div class="card"><h2>Edit Basis Pengetahuan</h2>
+<p>Ubah gejala, kerusakan, atau aturan (format JSON), lalu simpan. Sistem memvalidasi kode dan CF sebelum menyimpan.</p>
+<form method="post"><textarea name="kb">{{ text }}</textarea><p><button class="btn">Simpan</button></p></form></div>{% endblock %}

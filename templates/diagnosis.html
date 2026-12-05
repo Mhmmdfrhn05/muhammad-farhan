@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block c %}
+<div class="card"><h2>Pilih Gejala</h2>
+<form method="post">
+{% for k, v in kb.symptoms.items() %}<label class="g"><input type="checkbox" name="gejala" value="{{ k }}" {{ 'checked' if k in chosen }}> <b>{{ k }}</b> – {{ v }}</label>{% endfor %}
+<p><button class="btn">Proses Diagnosis</button>
+<button type="button" class="btn sec" onclick="document.querySelectorAll('input[type=checkbox]').forEach(c=>c.checked=false)">Reset</button></p>
+</form></div>{% endblock %}
